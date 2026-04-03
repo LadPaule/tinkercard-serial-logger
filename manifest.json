@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Tinkercad Serial Logger",
+  "version": "1.0",
+  "description": "Capture serial logs from Tinkercad simulations and export as CSV",
+  "permissions": ["activeTab", "scripting", "downloads", "storage"],
+  "host_permissions": ["https://www.tinkercad.com/things/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tinkercad.com/things/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

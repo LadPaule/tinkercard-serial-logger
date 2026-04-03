@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 320px;
+            padding: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin: 0 0 12px 0;
+            font-size: 18px;
+            color: #333;
+        }
+        .status {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #1976d2;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .export-btn {
+            background: #2196F3;
+        }
+        .export-btn:hover {
+            background: #0b7dda;
+        }
+        .clear-btn {
+            background: #ff9800;
+        }
+        .clear-btn:hover {
+            background: #e68900;
+        }
+        .preview {
+            margin-top: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+        .preview h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .log-preview {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px;
+            font-family: monospace;
+            font-size: 11px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .stats {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Vax-Track Serial Logger</h2>
+        <div id="status" class="status">Ready to capture logs</div>
+        
+        <button id="captureBtn">🔄 Capture Serial Logs</button>
+        <button id="exportBtn" class="export-btn" disabled>💾 Export as CSV</button>
+        <button id="clearBtn" class="clear-btn">🗑️ Clear Data</button>
+        
+        <div class="preview" id="previewSection" style="display: none;">
+            <h3>Preview (first 5 entries)</h3>
+            <div id="logPreview" class="log-preview"></div>
+            <div id="stats" class="stats"></div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
